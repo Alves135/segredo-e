@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Surpresa</title>
+  <style>
+    :root{
+      --bg:#fbc5ff;
+      --card:#f5d0ff;
+      --accent:#da76ff;
+      --accent-2:#f890ff;
+      --text:#3a2430;
+      --muted:#7d7d7d;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; padding:0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:linear-gradient(180deg,var(--bg) 0%, #f4ddf9 100%); color:var(--text); display:flex; align-items:center; justify-content:center; min-height:100vh;
+    }
+    .wrap{width:100%; max-width:760px; padding:24px}
+    .card{
+      background:var(--card); border-radius:20px; padding:18px; box-shadow:0 10px 30px rgba(110,90,110,0.08);
+    }
+    header{display:flex; gap:12px; align-items:center}
+    .photo{
+      width:72px; height:72px; border-radius:18px; background:linear-gradient(135deg,var(--accent),#f6c4ff); display:flex; align-items:center; justify-content:center; color:rgb(255, 255, 255); font-weight:700; font-size:20px; box-shadow:0 6px 18px rgba(255,107,138,0.18);
+    }
+    h1{margin:0; font-size:20px}
+    .subtitle{color:var(--muted); font-size:13px}
+
+    .scene{margin-top:14px; display:grid; grid-template-columns:1fr; gap:14px}
+    .hero{
+      background: linear-gradient(180deg, rgba(242, 157, 255, 0.9), rgba(255, 211, 255, 0.95)); border-radius:16px; padding:18px; position:relative; overflow:hidden; display:flex; flex-direction:column; gap:10px;
+    }
+    .hearts{position:absolute; inset:0; pointer-events:none}
+    .heart{position:absolute; font-size:18px; opacity:0.9; transform-origin:center; animation:float 6s infinite ease-in-out}
+    @keyframes float{0%{transform:translateY(0) scale(1)}50%{transform:translateY(-14px) scale(1.05)}100%{transform:translateY(0) scale(1)}}
+    .message{padding:8px; border-radius:12px}
+    p.lead{margin:0; font-size:16px; line-height:1.4}
+    .name{display:inline-block; background:linear-gradient(90deg,#ffd1fd,#fff0); padding:6px 10px; border-radius:12px; box-shadow:0 6px 18px rgba(255,107,138,0.08); font-weight:700; color:var(--accent)}
+
+    .decor{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+    .tag{background:var(--accent-2); padding:6px 10px; border-radius:999px; font-size:13px; box-shadow:0 6px 18px rgba(255,209,102,0.08)}
+
+    .flowers{display:flex; gap:6px; align-items:center}
+    .flower{width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#f7ddff,#db78ff); box-shadow:0 6px 14px rgba(160,110,140,0.06); font-size:18px}
+
+    footer{display:flex; gap:10px; align-items:center; justify-content:space-between; margin-top:12px}
+    .buttons{display:flex; gap:8px}
+    button{border:0; padding:10px 14px; border-radius:12px; font-weight:600}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#ffffff); color:rgb(255, 255, 255)}
+    .btn-ghost{background:transparent; color:var(--accent); border:1px solid rgba(208, 0, 255, 0.26)}
+
+    @media (min-width:520px){
+      .scene{grid-template-columns:1fr 300px}
+      .hero{min-height:220px}
+    }
+
+    .bow{position:absolute; right:12px; top:12px; width:60px; height:60px; pointer-events:none}
+    .bow:before, .bow:after{content:''; position:absolute; width:28px; height:18px; background:linear-gradient(90deg,#f1baff,#f18bff); border-radius:8px}
+    .bow:before{transform:rotate(-30deg); right:8px; top:18px}
+    .bow:after{transform:rotate(30deg); right:28px; top:18px}
+    .bow .knot{position:absolute; width:18px; height:18px; border-radius:50%; background:#f398ff; right:20px; top:23px}
+
+    canvas.confetti{position:absolute; inset:0; pointer-events:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <div class="photo">💜</div>
+        <div>
+          <h1>Feliz aniversário meu <span style="color:var(--accent);">Amor!</span> 🎉</h1>
+          <div class="subtitle">Um cartão feito com carinho pro meu neném.</div>
+        </div>
+      </header>
+
+      <div class="scene">
+        <section class="hero" aria-labelledby="titulo">
+          <div class="bow" aria-hidden="true"><div class="knot"></div></div>
+          <div class="hearts" aria-hidden="true">
+            <div class="heart" style="left:6%; top:14%; font-size:20px;">🌺</div>
+            <div class="heart" style="left:30%; top:21%; font-size:18px; animation-duration:5s">💜</div>
+            <div class="heart" style="left:82%; top:12%; font-size:18px; animation-duration:4s">🪻</div>
+            <div class="heart" style="left:85%; top:35%; font-size:17px; animation-duration:5s">🌺</div>
+            <div class="heart" style="left:18%; top:49%; font-size:16px; animation-duration:6s">🌺</div>
+            <div class="heart" style="left:83%; top:63%; font-size:18px; animation-duration:5s">🪻</div>
+            <div class="heart" style="left:14%; top:69%; font-size:18px; animation-duration:5s">💜</div>
+            <div class="heart" style="left:57%; top:55%; font-size:18px; animation-duration:4s">💜</div>
+            <div class="heart" style="left:70%; top:80%; font-size:18px; animation-duration:4s">🌺</div>
+          </div>
+
+          <div class="message">
+            <p class="lead" id="titulo">Minha querida <span class="name">Ester!</span>,</p>
+            <p class="lead" style="margin-top:8px">Hoje é dia de celebrar você, seu sorriso que ilumina meus dias, seu jeito doce que me inspira, e o amor que compartilha cada momento(mesmo não parecendo, eu sei que você não me odeia). Que seu dia seja cheio de alegrias pequenas e grandes, sonhos realizados e muita saúde. Você merece todo carinho do mundo, e eu sou grato por cada instante que posso passar ao seu lado.</p>
+            <p class="lead" style="margin-top:8px">Feliz aniversário docinhooo! Que este novo ano de vida seja repleto de amor(so meu amor, tenho ciúmes), risadas, paz e conquistas. Te AMO hoje e sempre minha gordinhaaa! 💜 </p>
+
+          </div>
+
+        </section>
+
+        <aside style="padding:12px; display:flex; flex-direction:column; gap:12px">
+          <div class="decor">
+            <div class="tag">Da pessoa que te ama pra caralho</div>
+            <div class="flowers">
+              <div class="flower">🪻</div>
+              <div class="flower">🌺</div>
+              <div class="flower">🌷</div>
+            </div>
+          </div>
+
+          <div style="background:linear-gradient(180deg,#ed9eff,#fec8ff); border-radius:12px; padding:10px; text-align:center">
+            <strong style="font-size:14px">Um pedido especial</strong>
+            <div style="font-size:13px; color:var(--muted); margin-top:6px">Que hoje você sorria muito e seja feliz.</div>
+          </div>
+
+          <div style="display:flex; gap:8px; justify-content:center;">
+            <button class="btn-ghost" id="confettiBtn">Soltar confete</button>
+          </div>
+
+         
+          <div style="
+            background:linear-gradient(180deg,#ed9eff,#fec8ff);
+            border-radius:12px;
+            padding:10px;
+            text-align:center;
+            margin-top:8px;
+          ">
+            <strong style="font-size:14px">Eu Te Amo</strong>
+            <div style="font-size:13px; color:var(--muted); margin-top:6px">
+              All That Matters - Justin Bieber
+            </div>
+          </div>
+
+          <img src="1000052740.jpg" alt="foto"
+               style="display:block; margin:-45px auto 0 auto; width:140px; border-radius:20px; transform: rotate(90deg);">
+
+        </aside>
+      </div>
+
+      <footer>
+        <div style="font-size:13px; color:var(--muted)">Feito com <span style="color:var(--accent)">❤</span> especialmente para você minha princesa.</div>
+      </footer>
+
+      <canvas class="confetti" id="confettiCanvas"></canvas>
+
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      let W, H, pieces=[];
+      function resize(){
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function rand(min,max){return Math.random()*(max-min)+min}
+      function createConfetti(){
+        pieces = [];
+        const count = 80;
+        for(let i=0;i<count;i++){
+          pieces.push({
+            x:rand(0,W),
+            y:rand(-H,0),
+            r:rand(6,12),
+            vx:rand(-1.5,1.5),
+            vy:rand(1,4),
+           color:['#b388ff','#9d4edd','#7b2cbf','#c77dff','#e0aaff'][Math.floor(rand(0,4))],
+            rot:rand(0,360),
+            velRot:rand(-8,8)
+          })
+        }
+      }
+      function draw(){
+        ctx.clearRect(0,0,W,H);
+        for(const p of pieces){
+          ctx.save();
+          ctx.translate(p.x,p.y);
+          ctx.rotate(p.rot*Math.PI/180);
+          ctx.fillStyle=p.color;
+          ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*0.6);
+          ctx.restore();
+          p.x+=p.vx;
+          p.y+=p.vy;
+          p.rot+=p.velRot*0.5;
+          if(p.y>H+20){
+            p.y=-10;
+            p.x=rand(0,W);
+          }
+        }
+      }
+      let raf;
+      function run(){
+        draw();
+        raf=requestAnimationFrame(run);
+      }
+      function startConfetti(){
+        cancelAnimationFrame(raf);
+        createConfetti();
+        run();
+        setTimeout(() => {
+          cancelAnimationFrame(raf);
+        }, 25000);
+      }
+      document.getElementById('confettiBtn').addEventListener('click', ()=>startConfetti());
+    })();
+  </script>
+</body>
+</html>
